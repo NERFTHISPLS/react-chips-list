@@ -2,7 +2,7 @@ import ChipsList from './components/ChipsList/ChipsList';
 
 function App() {
   return (
-    <div>
+    <div className="app">
       <ChipsList />
     </div>
   );

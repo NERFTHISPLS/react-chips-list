@@ -3,10 +3,23 @@ import styles from './ChipsListItem.module.css';
 
 interface Props {
   chipsItem: ChipsItem;
+  isSelected?: boolean;
+  onClick?: () => void;
 }
 
-function ChipsListItem({ chipsItem }: Props) {
-  return <li className={styles.listItem}>{chipsItem.label}</li>;
+function ChipsListItem({
+  chipsItem,
+  isSelected = false,
+  onClick = () => {},
+}: Props) {
+  return (
+    <li
+      className={`${styles.listItem} ${isSelected ? styles.active : ''}`}
+      onClick={onClick}
+    >
+      {chipsItem.label}
+    </li>
+  );
 }
 
 export default ChipsListItem;

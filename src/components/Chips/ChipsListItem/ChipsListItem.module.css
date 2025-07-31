@@ -11,6 +11,7 @@
   transition: all 0.2s;
 }
 
+.active,
 .listItem:hover {
   background-color: #dcdcdc;
   color: #232323;

@@ -1,5 +1,29 @@
 .chipsList {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap; /* temp */
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.overflowButton {
+  flex-shrink: 0;
+}
+
+.overflowButton button {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  transition: background-color 0.2s;
+}
+
+.overflowButton button:hover {
+  background: #e0e0e0;
 }

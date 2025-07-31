@@ -7,4 +7,11 @@
   border-radius: 10rem;
   font-size: 1.6rem;
   color: #272727;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.listItem:hover {
+  background-color: #dcdcdc;
+  color: #232323;
 }

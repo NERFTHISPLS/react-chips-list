@@ -1,9 +1,10 @@
-import ChipsList from './components/ChipsList/ChipsList';
+import ChipsList from './components/Chips/ChipsList/ChipsList';
+import { chipsData } from './data/chipsData';
 
 function App() {
   return (
     <div className="app">
-      <ChipsList />
+      <ChipsList chipsData={chipsData} />
     </div>
   );
 }

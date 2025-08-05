@@ -7,9 +7,13 @@ function App() {
   const [selectedChipsIds, setSelectedChipsIds] = useState<ChipsItemId[]>([]);
 
   function handleSelect(id: string): void {
+    // multi chips select
     setSelectedChipsIds(ids =>
       ids.includes(id) ? ids.filter(itemId => itemId !== id) : [...ids, id]
     );
+
+    // single chip select
+    // setSelectedChipsIds([id]);
   }
 
   return (

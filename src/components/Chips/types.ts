@@ -4,3 +4,5 @@ export interface ChipsItem {
 }
 
 export type ChipsItemId = ChipsItem['id'];
+
+export type ChipsList = 'multi' | 'single';

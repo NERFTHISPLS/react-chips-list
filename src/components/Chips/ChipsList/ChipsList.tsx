@@ -70,6 +70,7 @@ function ChipsList({
           onSelect={onSelect}
           onClose={closePopup}
           anchorElement={moreButtonRef.current}
+          anchorRef={moreButtonRef}
         />
       )}
     </ul>

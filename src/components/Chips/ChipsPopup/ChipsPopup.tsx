@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type RefObject } from 'react';
 import type { ChipsItem, ChipsItemId } from '../types';
 import styles from './ChipsPopup.module.css';
 import { useCloseOnClickOutside } from '../../../hooks/useCloseOnClickOutside';
@@ -12,6 +12,7 @@ interface Props {
   onSelect?: (id: ChipsItemId) => void;
   onClose: () => void;
   anchorElement?: HTMLElement | null;
+  anchorRef?: RefObject<HTMLElement | null>;
 }
 
 function ChipsPopup({
@@ -20,9 +21,11 @@ function ChipsPopup({
   onSelect = () => {},
   onClose,
   anchorElement = null,
+  anchorRef,
 }: Props) {
   const popupRef = useRef<HTMLDivElement>(null);
-  useCloseOnClickOutside(popupRef, onClose, true);
+  const dummyRef = useRef<HTMLElement | null>(null);
+  useCloseOnClickOutside([popupRef, anchorRef ?? dummyRef], onClose, true);
   useCloseOnEsc(onClose);
 
   if (!anchorElement) return null;

@@ -6,6 +6,7 @@ import styles from './ChipsList.module.css';
 import { useMultipleRefs } from '../../../hooks/useMultipleRefs';
 import { useVisibleItems } from '../../../hooks/useVisibleItems';
 import ChipsPopup from '../ChipsPopup/ChipsPopup';
+import { VISIBLE_ITEMS_OFFSET } from '../../../utils/constants';
 
 interface Props {
   chipsData: ChipsItem[];
@@ -26,7 +27,7 @@ function ChipsList({
     containerRef,
     itemRefs,
     getItemId,
-    offset: 120,
+    offset: VISIBLE_ITEMS_OFFSET,
   });
   const [isPopupOpen, setPopupOpen] = useState(false);
   const moreButtonRef = useRef<HTMLLIElement>(null);

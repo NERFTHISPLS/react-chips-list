@@ -1,6 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import type { ChipsItem, ChipsItemId } from '../types';
 import styles from './ChipsPopup.module.css';
+import { useCloseOnClickOutside } from '../../../hooks/useCloseOnClickOutside';
+import { POPUP_Y_OFFSET } from '../../../utils/constants';
+import ChipsListItem from '../ChipsListItem/ChipsListItem';
+import { useCloseOnEsc } from '../../../hooks/useCloseOnEsc';
 
 interface Props {
   items: ChipsItem[];
@@ -15,25 +19,11 @@ function ChipsPopup({
   selectedIds = [],
   onSelect = () => {},
   onClose,
-  anchorElement,
+  anchorElement = null,
 }: Props) {
   const popupRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        popupRef.current &&
-        !popupRef.current.contains(event.target as Node) &&
-        anchorElement &&
-        !anchorElement.contains(event.target as Node)
-      ) {
-        onClose();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [onClose, anchorElement]);
+  useCloseOnClickOutside(popupRef, onClose, true);
+  useCloseOnEsc(onClose);
 
   if (!anchorElement) return null;
 
@@ -44,30 +34,26 @@ function ChipsPopup({
       ref={popupRef}
       className={styles.popup}
       style={{
-        position: 'fixed',
-        top: rect.bottom + 8,
+        top: rect.bottom + POPUP_Y_OFFSET,
         left: rect.left,
-        zIndex: 1000,
       }}
     >
       <div className={styles.popupContent}>
-        {items.map((item) => (
-          <button
-            key={item.id}
-            className={`${styles.popupItem} ${
-              selectedIds.includes(item.id) ? styles.active : ''
-            }`}
-            onClick={() => {
-              onSelect(item.id);
-              onClose();
-            }}
-          >
-            {item.label}
-          </button>
-        ))}
+        <ul className={styles.popupList}>
+          {items.map(item => (
+            <ChipsListItem
+              key={item.id}
+              chipsItem={item}
+              isSelected={selectedIds.includes(item.id)}
+              onClick={() => {
+                onSelect(item.id);
+              }}
+            />
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
-export default ChipsPopup; 
+export default ChipsPopup;

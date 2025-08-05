@@ -59,6 +59,7 @@ function ChipsList({
           ref={moreButtonRef}
           chipsItem={{ id: 'more', label: '...' }}
           onClick={togglePopup}
+          isSelected={isPopupOpen}
         />
       )}
 

@@ -56,3 +56,8 @@ h6 {
 img {
   max-width: 100%;
 }
+
+.app {
+  padding: 10rem;
+  width: 70rem;
+}
